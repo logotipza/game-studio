@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(()=>{
+ const ua=navigator.userAgent||'';
+ const apple=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh|MacIntel/.test(ua+' '+navigator.platform)&&navigator.maxTouchPoints>1);
+ const mobile=apple||/Android|Mobile|Tablet|Silk\//i.test(ua)||!!navigator.userAgentData?.mobile;
+ const lite=mobile||(navigator.deviceMemory>0&&navigator.deviceMemory<=4);
+ const p=window.chessProfile={version:25.1,apple,mobile,lite,stage:'menu'};
+ document.documentElement.dataset.chess=lite?'lite':'full';
+ p.stageAt=stage=>{p.stage=stage;try{sessionStorage.setItem('living.v25.stage',stage)}catch{}};
+ p.stageAt('menu');
+})();
+</script>
+<link rel="preload" href="m700.ttf" as="font" type="font/ttf" crossorigin><meta name="theme-color" content="#091621"><title>Живые шахматы</title>
+<link rel="icon" href="icon.svg"><script type="importmap">{"imports":{"three":"./lib/three.module.min.js","loader":"./lib/loaders/GLTFLoader.js"}}</script><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--ice:#a3dfff;--fire:#ffc08a;--gold:#ffda92;--muted:#b3c9d6;--line:#344957;--bg:#0a1823;--tone:var(--ice)}
+body{margin:0;background:#08141f;color:#f5f6ef;font:15px/1.35 Manrope,system-ui,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+a,button,select{background:#152938;border:1px solid var(--line);border-radius:13px;font:inherit;color:#e8f1f3;padding:0 13px;min-height:43px;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;text-decoration:none;touch-action:manipulation;white-space:nowrap;font-weight:550}
+button:active,a:active{background:#2b4758}button:disabled{opacity:.42;cursor:default}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--gold)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,footer{background:var(--bg);z-index:1}
+header{height:59px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid #2c414e;padding:0 14px}
+header a{justify-self:start;color:var(--muted)}
+header button{justify-self:end;color:var(--gold)}
+h1,h2{font:600 24px/1.16 Manrope,system-ui,sans-serif;color:#fff0d3;margin:0;text-align:center}
+main{position:relative;flex:1;min-height:0;isolation:isolate;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#bar{position:absolute;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+#rival,.buttons,#note{background:#091724ed;border:1px solid #849fad50;border-radius:16px;box-shadow:0 4px 14px #0002}
+#rival{padding:9px 13px;color:var(--muted);font-size:14px;display:flex;gap:8px;align-items:center;font-weight:550}
+.buttons{display:flex;padding:2px;pointer-events:auto}
+.buttons button{background:transparent;border:0;width:44px;min-height:39px;padding:0;color:#e4edf1}
+.buttons button[aria-pressed=true]{background:#205769;color:var(--gold)}
+#note{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:max-content;max-width:96%;padding:10px 20px;text-align:center;pointer-events:none}
+#turn{font-weight:650;font-size:17px;display:flex;align-items:center;justify-content:center;gap:9px;color:var(--tone)}
+.dot{height:11px;width:11px;display:inline-block;background:var(--dot,var(--tone));border-radius:50%;box-shadow:0 0 9px color-mix(in srgb,var(--dot,var(--tone)) 50%,transparent)}
+#hint{font-size:13px;color:#d4e1e9;margin-top:3px}
+footer{padding:10px;display:flex;gap:8px;justify-content:center;border-top:1px solid #314451}
+footer button{flex:1;max-width:180px;padding:0 6px}
+footer svg{color:#efc480}
+#log{font-variant-numeric:tabular-nums}
+#load,.shade{position:absolute;inset:0;display:grid;place-items:center;background:#04101cb8;z-index:3}
+#load{text-align:center;background:radial-gradient(ellipse at 40% 40%,#234555,#081422 80%)}
+progress{display:block;width:175px;height:7px;accent-color:var(--gold);margin:18px auto}
+#label{color:var(--muted);max-width:300px}
+.shade{position:fixed;z-index:6;padding:14px;backdrop-filter:blur(4px)}
+article{width:min(380px,100%);background:linear-gradient(160deg,#172e3c,#0b1925 75%);border:1px solid #455e6c;box-shadow:0 15px 65px #0008;padding:22px;border-radius:24px;max-height:100%;overflow:auto}
+article h2{text-align:left;margin:6px 0 22px}
+article button,article a,article select{width:100%;margin:4px 0;min-height:46px}
+label,article p{color:var(--muted);margin:9px 0;display:block;font-size:14px}
+select{font-size:16px;display:block}
+article .close{float:right;width:38px;min-height:38px;margin:0;padding:0;border-radius:50%}
+.primary{background:var(--gold);border:0;color:#182130;margin-top:16px}
+.primary:active{background:#f1b967}
+#side{display:flex;gap:5px}
+#side button{padding:0 6px;flex:1}
+#side button[aria-pressed=true]{background:#205269;border-color:var(--ice);color:var(--ice)}
+#side [data-side=b][aria-pressed=true]{background:#693d2e;border-color:var(--fire);color:var(--fire)}
+#rows{max-height:45dvh;overflow:auto;user-select:text;-webkit-user-select:text}
+#rows div{display:grid;grid-template-columns:20% 40% 40%;padding:8px 10px;border-bottom:1px solid var(--line);font:16px Manrope,system-ui,sans-serif;color:var(--muted)}
+#rows b{color:var(--ice)}#rows b+b{color:var(--fire)}
+#promote{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#promote button{min-height:64px;color:var(--gold)}
+#notation{width:100%;height:100px;font-size:16px}
+@media(max-width:600px){header{height:54px;padding:0 9px}header button,header a{padding:0 9px;min-height:39px;font-size:14px;gap:3px}h1{font-size:clamp(16px,4.7vw,21px)}.wide{display:none}footer{font-size:14px;padding:9px 8px;gap:6px}#bar{top:9px;left:9px;right:9px}#rival{font-size:13px}#note{bottom:8px;padding:8px 15px}#hint{font-size:12px}#turn{font-size:16px}}
+@media(max-width:379px){header a span,header button span,footer svg{display:none}header button,header a{width:43px}#rival{font-size:12px;padding:10px 9px}.buttons button{width:38px}}
+@media(max-height:500px) and (orientation:landscape){header,footer{position:absolute;background:transparent;border:0;flex-direction:column;width:128px;padding:8px;display:flex;gap:7px;height:auto;left:env(safe-area-inset-left);top:0}header a,header button,footer button{width:100%;font-size:13px}h1{display:none}footer{bottom:0;top:auto}#bar{top:7px;left:auto;right:6px;flex-direction:column;gap:5px}#rival{max-width:117px;white-space:normal;font-size:12px}#note{left:auto;right:6px;transform:none;width:119px;padding:8px;bottom:7px}#hint{font-size:11px}#turn{font-size:14px}.buttons button{width:36px}.wide{display:none}}
+
+#shot{display:none;pointer-events:none;position:absolute;inset:0;text-align:center;padding:clamp(10px,3vh,28px) 9px 14px;background:linear-gradient(180deg,#07141f70,transparent 30%,transparent 71%,#07141fa8)}
+.cinema #shot{display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.cinema #bar,.cinema #note{display:none}
+#shotMove{font-size:13px;font-weight:650;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+#shotTitle{font:600 clamp(21px,4vw,36px) Manrope,system-ui,sans-serif;margin:4px 0;color:#ffefce}
+#shotRoles{font-size:15px;font-weight:550}
+#shot button{pointer-events:auto;background:#102433ef;min-height:44px}
+#shotProgress{position:absolute;height:3px;bottom:0;left:0;right:0;background:var(--gold);transform-origin:left}
+@media (orientation:landscape) and (max-height:500px){
+ #shot{padding:9px 131px 6px}#shotRoles,#shotMove{display:none}#shotTitle{font-size:18px}
+ #shot #skip{font-size:12px;padding:0 6px;min-height:32px}
+}
+.vista{position:relative;display:grid;place-items:center;width:42px;color:var(--gold)}
+.vista select{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;min-height:0}
+.vista:focus-within{outline:2px solid var(--gold);border-radius:8px}
+#scenicName{position:absolute;top:66px;left:50%;transform:translateX(-50%);pointer-events:none;color:#fff4d6;background:#0b1c2aeb;padding:.5em 1em;border-radius:20px;font-size:14px;white-space:nowrap}
+#tour{display:flex;align-items:center;justify-content:center;gap:12px}
+#tour strong{min-width:166px;font:600 19px Manrope,system-ui,sans-serif;color:#fff0d3;text-align:center}
+#tour button{font:30px Manrope,system-ui,sans-serif;min-width:46px;color:#ffda92}
+.touring footer>button,.touring #note,.touring #rival{display:none}
+.touring #bar{justify-content:flex-end}
+@media(max-width:440px){.buttons button,.vista{width:38px}#rival{font-size:12px;padding:9px 8px;max-width:calc(100% - 164px);white-space:normal}}
+@media(max-height:500px) and (orientation:landscape){#tour{display:grid;grid-template-columns:1fr 1fr;gap:5px}#tour strong{grid-row:1;grid-column:span 2;min-width:0;font-size:15px;text-shadow:0 1px 5px #000;background:#091724ed;padding:6px;border-radius:10px}.buttons button,.vista{width:32px}}
+</style><link rel="stylesheet" href="game.css?v=25"></head>
+<body>
+<section id="lobby" aria-label="Главное меню">
+ <div class="art"><img id="worldArt" fetchpriority="high" alt="Белый и чёрный деревянные короли смотрят друг другу в глаза"></div>
+ <div class="sparks" aria-hidden="true"></div>
+ <label id="quick"><b id="quickCode">RU</b> ▾<select id="quickLang" aria-label="Язык"><option value="auto">Авто</option><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option></select></label><button id="speaker"  aria-label="Выключить звук"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="silence" d="M17 10l5 5m0-5-5 5"/></svg></button>
+ <div id="lobbyPanel">
+  <div class="brand"><img src="title.svg?v=25" alt="Живые шахматы"></div>
+  <div id="worlds" role="group" aria-label="Набор фигур">
+   <button data-world="nordic" aria-label="Север и Лес">Север и Лес</button>
+   <button data-world="classic">Классика</button>
+   <button data-world="orbital">Флот и Рой</button>
+  </div>
+  <div class="choices">
+   <button id="resume" class="carved" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l13 8-13 8Z"/></svg>Продолжить</button>
+   <button id="solo" class="carved"><svg viewBox="0 0 24 24"><path d="M4 20h16l-2-4H7Zm4-4c0-3 3-5 5-7l-6 3-3-3 6-5V2l4 2c5 1 5 7 4 12M9 8h.1"/></svg>С компьютером</button>
+   <button id="pair"><svg viewBox="0 0 24 24"><path d="M3 2l4 1 12 13-3 3L4 6Zm12 18 5-5m1 6-3-3M14 7l4-4 3-1-1 4-4 4M8 13l-3 3 3 3 3-3M4 15l5 5m-6 1 3-3"/></svg>Играть вдвоём</button>
+   <button id="online"><span id="onlineLabel">Игра по сети</span><small>Экспериментальная функция</small></button>
+  </div>
+  <div class="utilities">
+   <button id="rules"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Как играть</button><i></i>
+   <button id="tune"><svg viewBox="0 0 24 24"><path d="M4 8h5m5 0h6M4 16h9m5 0h2"/><circle cx="11" cy="8" r="2.5"/><circle cx="16" cy="16" r="2.5"/></svg>Настройки</button>
+  </div>
+ </div>
+</section>
+
+<div id="match" hidden>
+<header><button id="toMenu" style="justify-self:start" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></button><h1>Живые шахматы</h1>
+<button id="new" aria-label="Новая партия"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Новая<span class="wide"> партия</span></span></button></header>
+<main id="stage">
+<div id="field" hidden aria-label="Космическая доска">
+<div id="nebula" hidden></div><canvas id="stars"></canvas><canvas id="streak" hidden></canvas><canvas id="cosmos" hidden></canvas><canvas id="floor"></canvas><canvas id="view"></canvas><canvas id="effects"></canvas>
+</div>
+<div id="shot">
+<div><div id="shotMove"></div><div id="shotTitle"></div><div id="shotRoles"></div></div>
+<button id="skip">Пропустить</button>
+
+<div id="shotProgress"></div></div>
+<div id="bar"><div id="rival"><i class="dot" id="rivalDot"></i><span id="opponent"></span></div>
+<div class="buttons">
+<label class="vista" title="Сменить пейзаж"><svg viewBox="0 0 24 24"><path d="M2 19l8-14 5 9 3-5 5 10H2zM7 11l2 1 2-1 2 1"/><circle cx="18" cy="5" r="2"/></svg><select id="where" aria-label="Сменить пейзаж"><option value="village">Две деревни</option><option value="river">Лунная река</option><option value="pass">Перевал на закате</option></select></label>
+<button id="wide" title="Панорама" aria-label="Панорама" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="12" ry="3" transform="rotate(-32 12 12)"/></svg></button><button id="flip" aria-label="Развернуть доску" title="Развернуть доску"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 15-2l1 2m0-5v5h-5M20 14a8 8 0 0 1-15 2l-1-2m0 5v-5h5"/></svg></button>
+<button id="top" aria-label="Вид сверху" title="Вид сверху"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16M4 4h8v8H4zM12 12h8v8h-8z" fill="currentColor"/></svg></button>
+<button id="home" aria-label="Сбросить камеру" title="Сбросить камеру"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div></div>
+<output id="scenicName" hidden></output>
+<div id="note" role="status"><div id="turn"><i class="dot"></i><span id="message"></span></div><div id="hint"></div></div>
+</main>
+<div id="load"><div id="duels" aria-hidden="true"></div><div id="readyPanel"><img src="title.svg?v=25" alt="Живые шахматы"><progress aria-label="Подготовка партии" id="meter" max="14" value="0"></progress><div id="label">Расставляем фигуры…</div><button hidden id="retry" onclick="location.reload()">Вернуться в меню</button></div></div>
+
+<footer>
+<button id="undo"><svg viewBox="0 0 24 24"><path d="M9 4l-6 6 6 6M4 10h10q7 0 7 6v3"/></svg>Ход назад</button>
+<button id="log"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></svg>Ходы</button>
+<button id="options"><svg viewBox="0 0 24 24"><path d="M4 7h3m5 0h8M4 17h8m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>Настройки</button>
+<div id="screening" hidden>
+<button id="pauseFilm">Пауза</button>
+<select id="paceFilm" aria-label="Скорость"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select>
+<button id="zoomFilm" aria-pressed="true">Приближение</button>
+<button id="endFilm">К итогу</button></div><div id="tour" hidden><button aria-label="Предыдущий пейзаж" id="prevPark">‹</button><strong id="parkName"></strong><button aria-label="Следующий пейзаж" id="nextPark">›</button></div></footer></div>
+<div class="shade" hidden id="shade"><article role="dialog" aria-modal="true" aria-labelledby="heading">
+<button class="close" id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button><h2 id="heading"></h2>
+<section id="network" hidden>
+<div class="netNotice"><strong>Экспериментальная функция</strong><span>Связь может прерываться. Возвращайся в партию из того же браузера.</span></div>
+<p id="netText" role="status"></p>
+<div id="invitation" hidden>
+<input id="inviteUrl" readonly aria-label="Ссылка на партию">
+<button id="netCopy" class="primary">Скопировать ссылку</button>
+<button id="netShare">Поделиться</button>
+<button id="netCancel">Отозвать ссылку</button>
+</div>
+<button id="netAction" class="primary" hidden></button>
+<button id="netOther" hidden></button>
+</section>
+<section id="setup" hidden>
+<p id="duet" hidden>Играйте по очереди на одном устройстве. Первыми ходят белые.</p><label id="sideTitle">За кого играть</label><div id="side"><button data-side="w">Белые</button><button data-side="b">Чёрные</button><button data-side="both">Вдвоём</button></div>
+<label id="levelLabel">Сила компьютера<select id="level"><option>Легко</option><option selected>Средне</option><option>Сложно</option></select></label>
+<p id="replace">Новая партия заменит текущее сохранение.</p>
+<button class="primary" id="start">Начать партию</button></section>
+<section id="history" hidden><div id="rows"></div><button id="watch2" hidden>Посмотреть партию</button><button id="copy" class="primary">Скопировать PGN</button><textarea id="notation" hidden readonly></textarea></section>
+<section id="settings" hidden>
+<label>Оформление<select id="pieceSet"><option value="nordic">Север и Лес</option><option value="classic">Классика</option><option value="orbital">Флот и Рой</option></select></label>
+<p id="setHint"></p><label>Язык<select id="language"><option value="auto">Авто</option><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option></select></label><p id="setStatus" role="status" aria-live="polite"></p>
+<button type="button" id="plain" role="switch" aria-checked="false">Чистый стол<span aria-hidden="true"></span></button>
+<p id="parkHint">Для каждой новой партии случайно выбирается один из трёх пейзажей.</p>
+<label hidden id="parkSetting">Пейзаж<select id="land"><option value="village">Две деревни</option><option value="river">Лунная река</option><option value="pass">Перевал на закате</option></select></label>
+<label for="volume">Громкость <span id="volNow"></span></label><div id="vol"><input id="volume" type="range" min="0" max="100" step="5"><button id="mute"></button></div>
+<label>Качество графики<select id="quality"><option value="2">Детально</option><option value="1.5" selected>Баланс</option><option value="1">Экономично</option></select></label>
+<div id="spaceSettings">
+<button id="orbitFX" role="switch">Эффекты атак<span></span></button>
+<button id="orbitZoom" role="switch">Приближать бой<span></span></button>
+</div><button id="anim">Движения в ожидании</button>
+<p>Коснись фигуры и подсвеченной клетки. Чтобы взять фигуру, нажми на неё или на клетку под ней. Для рокировки выбери короля и клетку его назначения.</p>
+<p>Проведи пальцем для поворота доски. Два пальца меняют масштаб. <span id="storage">Партия сохраняется в этом браузере.</span></p>
+
+<button id="resign" hidden>Сдаться</button></section>
+<section id="help" hidden>
+<p><b>Ход.</b> Перетащи фигуру на подсвеченную клетку мышью или пальцем. Можно также нажать на фигуру, затем на клетку. У белых ходы голубые, у чёрных — оранжевые. Кругом отмечено взятие.</p>
+<p><b>Цель.</b> Поставь мат королю соперника. При шахе нужно увести короля, перекрыть линию удара или взять атакующую фигуру.</p>
+<p><b>Особые ходы.</b> Для рокировки передвинь короля на две клетки к ладье. На последней горизонтали пешка превращается в выбранную фигуру.</p>
+<p><b>Обзор.</b> Чтобы повернуть доску, потяни за свободное место. Сведи два пальца или прокрути колесо для изменения масштаба.</p>
+<p><b>Повтор.</b> После окончания игры нажми «Посмотреть партию». Повтор можно приостановить или ускорить. Проведи пальцем, чтобы повернуть доску. Сведи или разведи два пальца, чтобы изменить масштаб даже на паузе.</p><button id="got" class="primary">Понятно</button></section>
+<section id="promotion" hidden><p>В кого превратить пешку?</p><div id="promote"></div></section>
+<section id="finish" hidden><p id="reason"></p><button id="watch" class="primary">Посмотреть партию</button><button id="again">Новая партия</button><button id="inspect">Посмотреть доску</button></section>
+<section id="surrender" hidden><p>Завершить партию и признать поражение?</p><button class="primary" id="confirm">Сдаться</button><button id="cancel">Продолжить игру</button></section>
+</article></div>
+<script src="lang.js?v=25"></script><script src="./online.js?v=25"></script><script src="./menu.js?v=25.1"></script></body></html>

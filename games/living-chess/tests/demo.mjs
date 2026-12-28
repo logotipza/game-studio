@@ -1,0 +1,1 @@
+export const script='d2d4 e7e5 d4e5 f7f5 f2f4 d7d5 d1d5 d8d5 e2e4 f5e4 g2g4 c8g4 a2a4 a7a5 h2h4 h7h5 f1b5 e8f7 c1d2 f8b4 d2b4 b8c6 g1h3 c6e5 e1g1 g8f6 c2c3 c7c5 b1d2 g7g5 d2e4 a8a7 a1b1 b7b6 b2b3 h8e8 f4e5 e8e5 f1f6 f7g7 b4a5 g4h3 e4g5 g7f6 a5b4 a7a4 b4c5 e5g5 h4g5 d5g5 g1h2 b6c5 h2h3 a4h4'.split(' ')
