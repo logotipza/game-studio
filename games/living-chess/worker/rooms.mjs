@@ -23,7 +23,7 @@ export async function rooms(req,db,now=Date.now()){
  const query=(sql,...args)=>db.prepare(sql).bind(...args)
  const get=()=>query('SELECT * FROM chess_rooms WHERE id=? AND expires>?',id,now).first()
  if(action==='create'){
-  if(!['nordic','classic','orbital'].includes(theme))return fail('invalid',400)
+  if(!['nordic','classic','orbital','tide'].includes(theme))return fail('invalid',400)
   await query('DELETE FROM chess_rooms WHERE id IN (SELECT id FROM chess_rooms WHERE expires<=? LIMIT 64)',now).run()
   await query("INSERT OR IGNORE INTO chess_rooms (id,white,theme,moves,result,rev,expires) VALUES (?,?,?,'','',0,?)",id,key,theme,now+hour).run()
  }

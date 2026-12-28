@@ -1,11 +1,12 @@
 import {boardSurface} from './surface.js'
 import {distance,tilt,framing,eyeDistance} from './lens.js?rev=6'
-import {grabControl} from './drag.js?rev=6'
+import {grabControl} from './drag.js?rev=64'
 import {cosmos} from './space.js?rev=6'
 import * as T from 'three'
 import {sky,setBoard} from '../ensemble/orbit.js?board=24'
 import {software} from './soft.js?rev=24'
-import {V,sq,smooth} from './army.js?rev=6'
+import {V,sq,smooth} from './army.js?rev=64'
+import {sea} from './sea.js?rev=64'
 export function board($,api){
  const field=$('field'),canvas=$('view'),bg=$('floor'),fx=$('effects'),out=fx.getContext('2d'),edge=bg.getContext('2d')
  const overlay=document.createElement('canvas'),c=overlay.getContext('2d')
@@ -14,15 +15,23 @@ export function board($,api){
  for(let [x,y,z,col,p] of [[-3,4,4,0xffe6c6,2.1],[2,3,-4,0xa3deff,2.65],[4,1,3,0xe2e6ff,.7]]){const l=new T.DirectionalLight(col,p);l.position.set(x,y,z);scene.add(l)}
  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true})
  const renderer=gl?new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true}):software(T,canvas)
- let env=false,wide=false,universe=null
+ let env=false,wide=false,universe=null,tide=false
+ function backdrop(){
+  if(!W||!H)return
+  const ctx=$('stars').getContext('2d')
+  ctx.clearRect(0,0,W,H)
+  if(tide)sea(ctx,W,H,env)
+  else sky(ctx,W,H)
+ }
  function decor(on){
-  if(on&&!universe){
+  if(on&&!tide&&!universe){
    universe=cosmos($,gl)
    universe.size(W||1,H||1)
    universe.ready.catch(e=>{console.error(e);decor(false);universe=null})
   }
   env=on
-  $('wide').hidden=!on
+  if(tide)backdrop()
+  $('wide').hidden=tide||!on
   if(!env&&wide)home()
   prev='';dirty()
  }
@@ -51,8 +60,9 @@ export function board($,api){
   for(const el of [bg,fx,$('stars')]){
    el.width=Math.round(W*dpr);el.height=Math.round(H*dpr);el.getContext('2d').setTransform(dpr,0,0,dpr,0,0)
   }
-  const skyctx=$('stars').getContext('2d');sky(skyctx,W,H)
-  universe?.size(W,H);renderer.setPixelRatio(dpr);renderer.setSize(W,H,false);prev='';key++;dirty()
+  backdrop()
+  if(!tide)universe?.size(W,H)
+  renderer.setPixelRatio(dpr);renderer.setSize(W,H,false);prev='';key++;dirty()
  }
  let dirty=()=>{}
  function project(v){
@@ -82,7 +92,7 @@ export function board($,api){
    cam.left=-W/2/unit;cam.right=-cam.left;cam.top=H/2/unit;cam.bottom=-cam.top
    rim();surface.project(cam)
   }
-  universe?.update(cam,unit,yaw,pitch,env,changed,wide)
+  universe?.update(cam,unit,yaw,pitch,env&&!tide,changed,wide)
   out.clearRect(0,0,W,H)
   return camera
  }
@@ -216,7 +226,7 @@ export function board($,api){
   if(fingers.size===1&&(grab.lifted||start.distanceTo(p)>=threshold))grab.move(p)
   fingers.delete(e.pointerId);grab.end()
  }
- return {interrupt,space:()=>universe?.paint(),fx,gl,home,aim,floor,pulse,doze,render,fixed,moving,decor,resize,
+ return {interrupt,setTide(on){tide=on},space:()=>!tide&&universe?.paint(),fx,gl,home,aim,floor,pulse,doze,render,fixed,moving,decor,resize,
   reset(turn,top){home(turn);if(top)pitch=Math.PI/2-1e-5},
   refresh(){key++},start(fn){dirty=fn;resize();new ResizeObserver(resize).observe(field)}}
 }

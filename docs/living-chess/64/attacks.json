@@ -1,0 +1,603 @@
+{
+  "status": "design",
+  "reference": "https://living-chess-gallery.politeolive10.chatgpt.site/64.webp",
+  "historicalEventReference": "v21",
+  "candidateRelease": "25.1",
+  "verifiedRelease": "25.1",
+  "pieces": {
+    "wpawn": {
+      "attacks": {
+        "slash": {
+          "id": "tide64_wpawn_slash",
+          "title": "Полумесяц",
+          "motion": "перевести остриё от бока к плечу цели"
+        },
+        "cleave": {
+          "id": "tide64_wpawn_cleave",
+          "title": "Ледяная капля",
+          "motion": "свести копьё сверху вниз"
+        },
+        "sweep": {
+          "id": "tide64_wpawn_sweep",
+          "title": "Кромка прибоя",
+          "motion": "развернуть древко у основания цели"
+        },
+        "thrust": {
+          "id": "tide64_wpawn_thrust",
+          "title": "Иголка",
+          "motion": "сжать купол и резко распрямиться вдоль копья"
+        },
+        "frost": {
+          "id": "tide64_wpawn_frost",
+          "title": "Жемчужина",
+          "motion": "вытолкнуть светящуюся каплю с наконечника"
+        }
+      },
+      "retain": [
+        "rise",
+        "salute",
+        "laugh",
+        "brace",
+        "block",
+        "jump",
+        "dash",
+        "march",
+        "grumble",
+        "dismiss",
+        "ready",
+        "doze",
+        "watch",
+        "guard"
+      ]
+    },
+    "bpawn": {
+      "attacks": {
+        "slash": {
+          "id": "tide64_bpawn_slash",
+          "title": "Косой зуб",
+          "motion": "резко повернуть голову и хлестнуть жалом"
+        },
+        "cleave": {
+          "id": "tide64_bpawn_cleave",
+          "title": "Острога",
+          "motion": "встать на хвосте и рубануть пикой вниз"
+        },
+        "sweep": {
+          "id": "tide64_bpawn_sweep",
+          "title": "Подсечка",
+          "motion": "зацепить цель изогнутым хвостом"
+        },
+        "thrust": {
+          "id": "tide64_bpawn_thrust",
+          "title": "Приманка",
+          "motion": "отвести огонёк и нырнуть с пикой вперёд"
+        },
+        "frost": {
+          "id": "tide64_bpawn_frost",
+          "title": "Искра со дна",
+          "motion": "щёлкнуть усиком и выпустить искру"
+        }
+      },
+      "retain": [
+        "rise",
+        "salute",
+        "laugh",
+        "brace",
+        "block",
+        "jump",
+        "dash",
+        "march",
+        "grumble",
+        "dismiss",
+        "ready",
+        "doze",
+        "watch",
+        "guard"
+      ]
+    },
+    "wrook": {
+      "attacks": {
+        "slash": {
+          "id": "tide64_wrook_slash",
+          "title": "Крен",
+          "motion": "наклонить башню и ударить правой кромкой"
+        },
+        "cleave": {
+          "id": "tide64_wrook_cleave",
+          "title": "Колокол",
+          "motion": "приподняться и опустить купол"
+        },
+        "sweep": {
+          "id": "tide64_wrook_sweep",
+          "title": "Шлейф",
+          "motion": "развести две широкие ленты веером"
+        },
+        "ram": {
+          "id": "tide64_wrook_ram",
+          "title": "Вал",
+          "motion": "сжать купол назад и вытолкнуть зубцы вперёд"
+        },
+        "frost": {
+          "id": "tide64_wrook_frost",
+          "title": "Маяк",
+          "motion": "зажечь окна по кругу и выпустить фронт света"
+        }
+      },
+      "retain": [
+        "guard",
+        "watch",
+        "doze",
+        "ready",
+        "dismiss",
+        "grumble",
+        "march",
+        "dash",
+        "side",
+        "block",
+        "brace",
+        "laugh",
+        "salute",
+        "short",
+        "long"
+      ]
+    },
+    "brook": {
+      "attacks": {
+        "slash": {
+          "id": "tide64_brook_slash",
+          "title": "Бортовой удар",
+          "motion": "подставить одну башню и резко довернуть плечо"
+        },
+        "cleave": {
+          "id": "tide64_brook_cleave",
+          "title": "Обвал",
+          "motion": "высоко поднять и сомкнуть челюсти сверху"
+        },
+        "sweep": {
+          "id": "tide64_brook_sweep",
+          "title": "Винт",
+          "motion": "хлестнуть тяжёлым хвостовым плавником"
+        },
+        "ram": {
+          "id": "tide64_brook_ram",
+          "title": "Таран",
+          "motion": "свернуть хвост пружиной и бросить обе башни вперёд"
+        },
+        "frost": {
+          "id": "tide64_brook_frost",
+          "title": "Дуплет",
+          "motion": "свести свет двух бойниц в одну точку"
+        }
+      },
+      "retain": [
+        "guard",
+        "watch",
+        "doze",
+        "ready",
+        "dismiss",
+        "grumble",
+        "march",
+        "dash",
+        "side",
+        "block",
+        "brace",
+        "laugh",
+        "salute",
+        "short",
+        "long"
+      ]
+    },
+    "wknight": {
+      "attacks": {
+        "slash": {
+          "id": "tide64_wknight_slash",
+          "title": "Поворот прилива",
+          "motion": "всадник режет по диагонали в крене"
+        },
+        "cleave": {
+          "id": "tide64_wknight_cleave",
+          "title": "Нырок",
+          "motion": "опустить пику с вершины прыжка"
+        },
+        "sweep": {
+          "id": "tide64_wknight_sweep",
+          "title": "Веер",
+          "motion": "пронести пику поперёк курса"
+        },
+        "thrust": {
+          "id": "tide64_wknight_thrust",
+          "title": "Белая стрела",
+          "motion": "вывести пику вдоль спины ездовой медузы"
+        },
+        "frost": {
+          "id": "tide64_wknight_frost",
+          "title": "Комета",
+          "motion": "выпустить с острия световой след на взлёте"
+        }
+      },
+      "retain": [
+        "guard",
+        "watch",
+        "doze",
+        "ready",
+        "dismiss",
+        "grumble",
+        "march",
+        "dash",
+        "side",
+        "block",
+        "brace",
+        "laugh",
+        "salute",
+        "hello",
+        "honor"
+      ]
+    },
+    "bknight": {
+      "attacks": {
+        "slash": {
+          "id": "tide64_bknight_slash",
+          "title": "Крюк",
+          "motion": "завернуть всадника в седле и подсечь пикой"
+        },
+        "cleave": {
+          "id": "tide64_bknight_cleave",
+          "title": "Верховный укус",
+          "motion": "нырнуть пастью вниз, подняв пику"
+        },
+        "sweep": {
+          "id": "tide64_bknight_sweep",
+          "title": "Бурун",
+          "motion": "развернуть хвост ездового зверя на выходе"
+        },
+        "thrust": {
+          "id": "tide64_bknight_thrust",
+          "title": "Скачок",
+          "motion": "раскрутить хвост и послать копьё вперёд"
+        },
+        "frost": {
+          "id": "tide64_bknight_frost",
+          "title": "Охотник",
+          "motion": "зафиксировать цель усиком и выпустить свет с пики"
+        }
+      },
+      "retain": [
+        "guard",
+        "watch",
+        "honor",
+        "dash",
+        "doze",
+        "ready",
+        "dismiss",
+        "grumble",
+        "march",
+        "side",
+        "block",
+        "brace",
+        "laugh",
+        "salute",
+        "hello"
+      ]
+    },
+    "wbishop": {
+      "attacks": {
+        "slash": {
+          "id": "tide64_wbishop_slash",
+          "title": "Серп",
+          "motion": "провести посохом наискось, отпустить дугу"
+        },
+        "cleave": {
+          "id": "tide64_wbishop_cleave",
+          "title": "Столб",
+          "motion": "опустить сферу и обрушить свет на клетку"
+        },
+        "sweep": {
+          "id": "tide64_wbishop_sweep",
+          "title": "Рябь",
+          "motion": "провести сферой по горизонтали, отправить волну"
+        },
+        "thrust": {
+          "id": "tide64_wbishop_thrust",
+          "title": "Луч",
+          "motion": "направить сферу вдоль диагонали"
+        },
+        "frost": {
+          "id": "tide64_wbishop_frost",
+          "title": "Затмение",
+          "motion": "прикрыть сферу ладонью и выпустить световое кольцо"
+        }
+      },
+      "retain": [
+        "guard",
+        "watch",
+        "doze",
+        "ready",
+        "dismiss",
+        "grumble",
+        "march",
+        "dash",
+        "side",
+        "block",
+        "brace",
+        "laugh",
+        "salute",
+        "hello",
+        "honor"
+      ]
+    },
+    "bbishop": {
+      "attacks": {
+        "slash": {
+          "id": "tide64_bbishop_slash",
+          "title": "Разлом",
+          "motion": "повернуть кольцо посоха и отсечь искру"
+        },
+        "cleave": {
+          "id": "tide64_bbishop_cleave",
+          "title": "Глубомер",
+          "motion": "опустить посох, направив заряд вниз к цели"
+        },
+        "sweep": {
+          "id": "tide64_bbishop_sweep",
+          "title": "Трал",
+          "motion": "провести широкой дугой веер огней"
+        },
+        "thrust": {
+          "id": "tide64_bbishop_thrust",
+          "title": "Гарпун",
+          "motion": "выстрелить вытянутой нитью из сферы"
+        },
+        "frost": {
+          "id": "tide64_bbishop_frost",
+          "title": "Чёрный свет",
+          "motion": "погасить фонарь и зажечь его у цели"
+        }
+      },
+      "retain": [
+        "guard",
+        "watch",
+        "doze",
+        "ready",
+        "dismiss",
+        "grumble",
+        "march",
+        "dash",
+        "side",
+        "block",
+        "brace",
+        "laugh",
+        "salute",
+        "hello",
+        "honor"
+      ]
+    },
+    "wqueen": {
+      "attacks": {
+        "slash": {
+          "id": "tide64_wqueen_slash",
+          "title": "Тонкая нить",
+          "motion": "рассечь воздух вытянутыми пальцами"
+        },
+        "cleave": {
+          "id": "tide64_wqueen_cleave",
+          "title": "Водопад",
+          "motion": "сложить поднятые запястья и обрушить струю"
+        },
+        "sweep": {
+          "id": "tide64_wqueen_sweep",
+          "title": "Фата",
+          "motion": "развернуть наружную складку мантии полукругом"
+        },
+        "thrust": {
+          "id": "tide64_wqueen_thrust",
+          "title": "Прилив",
+          "motion": "соединить ладони и послать волну"
+        },
+        "frost": {
+          "id": "tide64_wqueen_frost",
+          "title": "Полнолуние",
+          "motion": "поднять кольцо света между руками и сжать вокруг цели"
+        }
+      },
+      "retain": [
+        "guard",
+        "watch",
+        "doze",
+        "ready",
+        "dismiss",
+        "grumble",
+        "march",
+        "dash",
+        "side",
+        "block",
+        "brace",
+        "laugh",
+        "salute",
+        "hello",
+        "honor"
+      ]
+    },
+    "bqueen": {
+      "attacks": {
+        "slash": {
+          "id": "tide64_bqueen_slash",
+          "title": "Коготь",
+          "motion": "резко свести три когтя по диагонали"
+        },
+        "cleave": {
+          "id": "tide64_bqueen_cleave",
+          "title": "Водоворот",
+          "motion": "обвить цель спиралью света движением сверху"
+        },
+        "sweep": {
+          "id": "tide64_bqueen_sweep",
+          "title": "Невод",
+          "motion": "раскрыть оба плавника, свести боковые волны"
+        },
+        "thrust": {
+          "id": "tide64_bqueen_thrust",
+          "title": "Укус тени",
+          "motion": "бросить голову вперёд и сомкнуть пасть"
+        },
+        "frost": {
+          "id": "tide64_bqueen_frost",
+          "title": "Ложный маяк",
+          "motion": "заманить огоньком и захлопнуть световую ловушку"
+        }
+      },
+      "retain": [
+        "guard",
+        "watch",
+        "doze",
+        "ready",
+        "dismiss",
+        "grumble",
+        "march",
+        "dash",
+        "side",
+        "block",
+        "brace",
+        "laugh",
+        "salute",
+        "hello",
+        "honor"
+      ]
+    },
+    "wking": {
+      "attacks": {
+        "slash": {
+          "id": "tide64_wking_slash",
+          "title": "Скипетр",
+          "motion": "резать ребром орбиты"
+        },
+        "cleave": {
+          "id": "tide64_wking_cleave",
+          "title": "Полюс",
+          "motion": "опустить навершие отвесно"
+        },
+        "sweep": {
+          "id": "tide64_wking_sweep",
+          "title": "Горизонт",
+          "motion": "провести низкую дугу посохом"
+        },
+        "thrust": {
+          "id": "tide64_wking_thrust",
+          "title": "Ось",
+          "motion": "подать сферу прямо вперёд"
+        },
+        "frost": {
+          "id": "tide64_wking_frost",
+          "title": "Лунный прилив",
+          "motion": "выпустить кольцо с навершия"
+        },
+        "pommel": {
+          "id": "tide64_wking_pommel",
+          "title": "Печать",
+          "motion": "ударить пятой посоха"
+        },
+        "bash": {
+          "id": "tide64_wking_bash",
+          "title": "Мантия",
+          "motion": "принять наклон на плечо и толкнуть"
+        },
+        "plunge": {
+          "id": "tide64_wking_plunge",
+          "title": "Отлив",
+          "motion": "нырнуть вниз со скипетром"
+        }
+      },
+      "retain": [
+        "guard",
+        "watch",
+        "doze",
+        "ready",
+        "dismiss",
+        "grumble",
+        "march",
+        "dash",
+        "side",
+        "shock",
+        "doubt",
+        "sweat",
+        "exhale",
+        "bluff",
+        "thanks",
+        "heart",
+        "pieces",
+        "salute",
+        "laugh",
+        "cheer",
+        "short",
+        "long"
+      ]
+    },
+    "bking": {
+      "attacks": {
+        "slash": {
+          "id": "tide64_bking_slash",
+          "title": "Рваный свет",
+          "motion": "перевести посох наискось"
+        },
+        "cleave": {
+          "id": "tide64_bking_cleave",
+          "title": "Якорь",
+          "motion": "взметнуть посох и обрушить навершие"
+        },
+        "sweep": {
+          "id": "tide64_bking_sweep",
+          "title": "Тёмный хвост",
+          "motion": "повернуться на опоре с ударом хвоста"
+        },
+        "thrust": {
+          "id": "tide64_bking_thrust",
+          "title": "Зубец",
+          "motion": "направить вперёд зубец посоха"
+        },
+        "frost": {
+          "id": "tide64_bking_frost",
+          "title": "Солнце бездны",
+          "motion": "зарядить шар огнями короны и выпустить импульс"
+        },
+        "pommel": {
+          "id": "tide64_bking_pommel",
+          "title": "Клеймо",
+          "motion": "толкнуть торцом древка"
+        },
+        "bash": {
+          "id": "tide64_bking_bash",
+          "title": "Панцирь",
+          "motion": "повернуться и ударить наплечником"
+        },
+        "plunge": {
+          "id": "tide64_bking_plunge",
+          "title": "Левиафан",
+          "motion": "разжать хвост и опуститься на цель раскрытой пастью"
+        }
+      },
+      "retain": [
+        "guard",
+        "watch",
+        "doze",
+        "ready",
+        "dismiss",
+        "grumble",
+        "march",
+        "dash",
+        "side",
+        "shock",
+        "doubt",
+        "sweat",
+        "exhale",
+        "bluff",
+        "thanks",
+        "heart",
+        "pieces",
+        "salute",
+        "laugh",
+        "cheer",
+        "short",
+        "long"
+      ]
+    }
+  }
+}

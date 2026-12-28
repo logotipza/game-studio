@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {sq,soldier} from './army.js?rev=6'
+import {sq} from './army.js?rev=64'
 
 // Match the gesture thresholds, projected pick and snap of the main game.
 export function grabControl({field,cam,screen,moving,fx,api,dirty}){
@@ -32,7 +32,8 @@ export function grabControl({field,cam,screen,moving,fx,api,dirty}){
   if(hold.moves.length)field.style.cursor='grabbing'
  }
  function preview(h){
-  const a=api.pieces().get(h.from),key=a.type+a.color
+  const a=api.pieces().get(h.from),soldier=api.factory()
+  const key=window.pref.set+a.type+a.color
   let actor=ghosts.get(key)
   if(!actor){
    actor=soldier(a.type,a.color,fx)

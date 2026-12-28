@@ -17,7 +17,7 @@ export async function load(lite,progress){
  }
  await Promise.all([fetchNext(),fetchNext(),fetchNext()])
 }
-function duplicate(g){
+export function duplicate(g){
  const model=g.scene.clone(),byNode=new Map()
  function map(a,b){byNode.set(a,b);a.children.forEach((v,i)=>map(v,b.children[i]))}
  map(g.scene,model)

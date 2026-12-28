@@ -1,14 +1,33 @@
-import {load,soldier,sq,clamp,smooth} from './army.js?rev=6'
-import {board} from './board.js?rev=251'
+import {load,soldier,sq,clamp,smooth} from './army.js?rev=64'
+import {board} from './board.js?rev=64'
 import {waiting} from './idle.js?rev=251'
-export async function connect(api,progress){
+export async function connect(api,progress,initialTide=false){
  const $=id=>document.getElementById(id)
  let dirty=true,job=null,finished=false,check=null
- const pool=[],map=new Map(),field=board($,{...api,pieces:()=>map})
+ let tide,spawn,pool
+ const armies=new Map(),map=new Map()
+ const field=board($,{...api,pieces:()=>map,factory:()=>spawn})
  const marking=()=>api.game().isCheck()?api.game().board().flat().find(p=>p?.type==='k'&&p.color===api.game().turn()).square:null
  const lite=!field.gl||window.chessProfile.lite||innerWidth<800
  const idle=waiting(field,lite)
- await load(lite,progress)
+ // Reuse the canvas and its input handlers. Don't switch factories until all
+ // twelve models load, so a failed request leaves the previous army usable.
+ async function change(next,report,whenReady){
+  if(tide===next)return
+  if(!armies.has(next)){
+   const army=next?await import('./tide.js?rev=64'):{load,soldier}
+   await army.load(lite,report)
+   armies.set(next,{spawn:army.soldier,pool:[]})
+  }
+  // The AI or a remote opponent may move while assets are in flight.
+  if(whenReady)await whenReady()
+  idle.reset();map.clear()
+  tide=next
+  spawn=armies.get(next).spawn
+  pool=armies.get(next).pool
+  field.setTide?.(next)
+ }
+ await change(initialTide,progress)
  function stand(completed=false){
   field.interrupt()
   const game=api.game()
@@ -23,7 +42,7 @@ export async function connect(api,progress){
   for(const p of game.board().flat()){
    if(!p)continue
    let a=keep.get(p.square)||Array.from(free).find(a=>a.type===p.type&&a.color===p.color)
-   if(!a){a=soldier(p.type,p.color,field.fx);pool.push(a)}
+   if(!a){a=spawn(p.type,p.color,field.fx);pool.push(a)}
    free.delete(a);map.set(p.square,a);field.fixed.add(a.obj);if(!keep.has(p.square))a.stand(p.square)
   }
   finished=game.isGameOver();check=map.get(marking())
@@ -34,7 +53,8 @@ export async function connect(api,progress){
  function move(m){
   field.interrupt()
   const history=api.history(),game=api.game(),fx=window.pref.orbitFX!==false,close=!!field.gl&&window.pref.orbitZoom!==false
-  const actor=map.get(m.from),victim=map.get(m.flags.includes('e')?m.to[0]+m.from[1]:m.to)
+  const victimSquare=m.flags.includes('e')?m.to[0]+m.from[1]:m.to
+  const actor=map.get(m.from),victim=map.get(victimSquare)
  const castle=m.flags.includes('k')?'short':m.flags.includes('q')?'long':null
  const rook=castle&&map.get((castle==='short'?'h':'a')+m.from[1])
  const from=sq(m.from),to=sq(m.to),dir=to.clone().sub(from),len=dir.length()
@@ -42,14 +62,16 @@ export async function connect(api,progress){
  let angle=Math.atan2(dir.x,dir.z)-actor.home
  angle=Math.atan2(Math.sin(angle),Math.cos(angle))
  const moves=history.slice(0,-1).filter(b=>b.piece===m.piece&&b.color===m.color&&b.captured).length
- const attack=9+(moves+(m.piece==='n'&&m.color==='b'?2:0))%(m.piece==='p'?3:5)
+ const variants=tide?(m.piece==='k'?8:5):(m.piece==='p'?3:5)
+ const attack=9+(moves+(m.piece==='n'&&m.color==='b'?2:0))%variants
+ const gold=m.color===(tide?'b':'w')
  const walking=castle?actor.key(castle):m.piece==='n'?7:6
  const k=game.isCheckmate()?map.get(marking()):null
  const involved=new Set([actor,rook,victim,k].filter(Boolean))
  idle.interrupt(...involved)
  const clip=actor.play(victim?attack:walking)
  let hit=clip.hit
- if(m.piece==='b')hit+=m.color==='b'?8:3
+ if(!tide&&m.piece==='b')hit+=m.color==='b'?8:3
  const impact=clamp(hit/clip.end),strike=victim?clip.end*27:0
  const wait=victim?400:0,duration=wait+strike+(victim?460:castle?1360:680+len*96)
  if(rook)rook.play(rook.key(castle))
@@ -70,12 +92,12 @@ export async function connect(api,progress){
    actor.obj.rotation.y=actor.home+angle*smooth(t/310)*(1-back)
    if(t<wait||back>0){
     actor.play(walking);actor.pose(t<wait?t/wait:back)
-   }else{actor.play(attack);actor.pose(a,fx?view:null)}
+   }else{actor.play(attack);actor.pose(a,fx?view:null,victim.obj.position)}
    if(a>=impact&&!job.hit){api.sound("tap",1,.78);job.hit=true}
    const fade=clamp((a-impact)/Math.min(.27,1-impact))
    victim.obj.scale.setScalar(victim.scale*(1-smooth(fade)));victim.obj.visible=fade<1
    victim.pose(clamp((a-impact)*1.4+.42))
-   if(fx)field.pulse(m.to,(a-impact)*3.8,m.color==='w'?'#ffbf68':'#6cffee')
+   if(fx)field.pulse(tide?victimSquare:m.to,(a-impact)*3.8,gold?'#ffbf68':'#6cffee')
   }else{
    pos.copy(from).lerp(to,smooth(u))
    actor.obj.rotation.y=actor.home+(castle?0:angle*smooth(u*5)*smooth((1-u)*5))
@@ -116,5 +138,5 @@ export async function connect(api,progress){
   field.render()
  }
  field.start(()=>dirty=true)
- return {stand,move,draw,refresh(){dirty=true},reset:field.reset,resize:field.resize,decor:field.decor,interrupt:field.interrupt}
+ return {change,stand,move,draw,refresh(){dirty=true},reset:field.reset,resize:field.resize,decor:field.decor,interrupt:field.interrupt}
 }

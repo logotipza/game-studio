@@ -4314,11 +4314,19 @@ function repaint(){if(orbital){fleetBoard.draw();return}
  else {Qo(Cn);Li.render(pn,Cn)}
 }
 
-let orbital=!window.touring&&window.pref.set==='orbital',fleetBoard,switching=false;
-async function prepareSpace(status){
- if(fleetBoard)return
- const module=await import('./match/adapter.js?rev=251')
+const usesMatch=set=>set==='orbital'||set==='tide'
+let orbital=!window.touring&&usesMatch(window.pref.set),fleetBoard,switching=false;
+async function prepareSpace(status,set=window.pref.set){
+ const tide=set==='tide'
  let count=0
+ const progress=()=>{
+  le('meter').value=++count
+  status.textContent=(tide?window.lcText('Бездна · '):window.lcText('Флот и Рой · '))+count+' / 12'
+ }
+ if(fleetBoard)return fleetBoard.change(tide,progress,async()=>{
+  while(Kt)await new Promise(r=>requestAnimationFrame(r))
+ })
+ const module=await import('./match/adapter.js?rev=64')
  fleetBoard=await module.connect({
   can:()=>!movie&&orbital&&Us&&!switching&&!Kt&&!ui()&&!rs()&&le("shade").hidden,
   game:()=>ht,ended:()=>!!Ns||!!net24?.state?.result&&!movie,history:()=>Pt,selected:()=>en,targets:()=>jn,
@@ -4326,7 +4334,7 @@ async function prepareSpace(status){
   moves:s=>s&&ht.get(s)?.color===ht.turn()?ht.moves({square:s,verbose:true}):[],
   select:Md,tap:qg,sound:La,
   hint:(to,capture)=>le('hint').textContent=to?en+(capture?' × ':' → ')+to:window.lcText('Отпусти на подсвеченной клетке')
- },()=>{le('meter').value=++count;status.textContent=window.lcText('Флот и Рой · ')+count+' / 12'})
+ },progress,tide)
 }
 function activate(){
  hi.hidden=orbital;le('field').hidden=!orbital
@@ -4337,11 +4345,11 @@ function activate(){
 function settings22(){
  const select=le("pieceSet"),status=le("setStatus")
  select.onchange=async()=>{
-  const desired=select.value,old=orbital?'orbital':classic?'classic':'nordic'
+  const desired=select.value,old=orbital?window.pref.set:classic?'classic':'nordic'
   if(desired===old||Kt||window.touring||switching){select.value=old;return}
   switching=select.disabled=true;status.textContent=window.lcText('Загружаем фигуры…')
   try{
-   if(desired==='orbital')await prepareSpace(status)
+   if(usesMatch(desired))await prepareSpace(status,desired)
    if(desired==='classic')palace??=makePalace()
    if(desired==='nordic'){
     if(!nordicLoaded){
@@ -4352,12 +4360,13 @@ function settings22(){
    }
    while(Kt)await new Promise(r=>requestAnimationFrame(r))
    Ii?.cancel();en='';jn=[]
-   orbital=desired==='orbital';classic=desired==='classic'
+   orbital=usesMatch(desired);classic=desired==='classic'
    activate();vd();Rd();ss();Ed();repaint()
    window.pref.set=desired;window.savePref();window.setAppearance()
    status.textContent=window.lcText('Оформление изменено.');setTimeout(()=>{if(!select.disabled)status.textContent=''},2000)
   }catch(err){
-   console.error(err);classic=old==='classic';orbital=old==='orbital';window.pref.set=old;select.value=old
+   console.error(err);classic=old==='classic';orbital=usesMatch(old);window.pref.set=old;select.value=old
+   if(orbital)await prepareSpace(status,old)
    activate();Rd();ss();window.setAppearance();status.textContent=window.lcText('Не удалось сменить набор. Повтори попытку.')
   }finally{select.disabled=switching=false}
  }

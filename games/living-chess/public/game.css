@@ -226,3 +226,24 @@ h1,h2,#shotTitle{letter-spacing:-.025em;font-weight:700}
 @media(max-width:440px) and (orientation:portrait){
  #lobby .choices button#online{min-height:62px}
 }
+
+/* Four worlds share the same control, including on narrow portrait screens. */
+#worlds{width:min(94vw,420px)}
+#worlds button,#worlds button:lang(en){flex:1 1 auto;padding-inline:2px;font-size:clamp(11px,3.45vw,15px)}
+#worlds button:lang(en){font-size:clamp(10px,3.18vw,14px)}
+#tidePreview{display:none}
+.tide #tidePreview{display:inline-flex;position:absolute;top:calc(20px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:5;min-height:40px;padding:0 16px;border:1px solid #abeaff66;border-radius:24px;color:#c7f5ff;background:#031c30c9;font-size:13px;text-decoration:none}
+.tide #tidePreview:hover{background:#164a62}
+@media(max-width:440px),(max-height:520px){.tide #tidePreview{top:calc(12px + env(safe-area-inset-top));min-height:34px;padding:0 11px;font-size:12px}}
+.tide #lobby{background:radial-gradient(ellipse at 50% 70%,#123b50,#031120 74%)}
+.tide #worlds button[aria-pressed=true]{border-color:#93efff;background:linear-gradient(140deg,#0b6177,#162c54);color:#ccfaff}
+.tide #stars{opacity:1}
+.tide .duel:after{aspect-ratio:3/2}
+@media(max-aspect-ratio:1/1){
+ .tide .art img{height:min(53%,91vw)}
+ .tide .art{mask-image:linear-gradient(#000 min(33%,66vw),transparent min(53%,91vw));-webkit-mask-image:linear-gradient(#000 min(33%,66vw),transparent min(53%,91vw))}
+}
+@media(min-aspect-ratio:6/5){
+ .tide .art img{height:88%;object-position:center 50%}
+ .tide .art{mask-image:linear-gradient(#000 56%,transparent 88%);-webkit-mask-image:linear-gradient(#000 56%,transparent 88%)}
+}

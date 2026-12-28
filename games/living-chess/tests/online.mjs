@@ -34,7 +34,7 @@ assert.equal((await api(black,'state')).moves.length,1)
 assert.equal((await api(black,'resign',{rev:2})).result,'b')
 await api(black,'move',{move:'e7e5',rev:3},409)
 now+=86400001;await api(w,'state',{},410)
-for(const theme of ['classic','orbital','nordic']){
+for(const theme of ['classic','orbital','nordic','tide']){
  await create(theme)
  let data=await api(b,'join')
  for(const [i,move] of script.entries()){
@@ -47,4 +47,4 @@ for(const theme of ['classic','orbital','nordic']){
  await api(c,'join',{},403)
 }
 db.close()
-console.log('PASS race, cancellation, expiry, auth, invalid moves, duplicate, resign, replay log, 3 x 54 plies to mate')
+console.log('PASS race, cancellation, expiry, auth, invalid moves, duplicate, resign, replay log, 4 x 54 plies to mate')

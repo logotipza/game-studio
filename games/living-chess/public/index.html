@@ -93,11 +93,12 @@ article .close{float:right;width:38px;min-height:38px;margin:0;padding:0;border-
 .touring #bar{justify-content:flex-end}
 @media(max-width:440px){.buttons button,.vista{width:38px}#rival{font-size:12px;padding:9px 8px;max-width:calc(100% - 164px);white-space:normal}}
 @media(max-height:500px) and (orientation:landscape){#tour{display:grid;grid-template-columns:1fr 1fr;gap:5px}#tour strong{grid-row:1;grid-column:span 2;min-width:0;font-size:15px;text-shadow:0 1px 5px #000;background:#091724ed;padding:6px;border-radius:10px}.buttons button,.vista{width:32px}}
-</style><link rel="stylesheet" href="game.css?v=25"></head>
+</style><link rel="stylesheet" href="game.css?v=25.1-64"></head>
 <body>
 <section id="lobby" aria-label="Главное меню">
  <div class="art"><img id="worldArt" fetchpriority="high" alt="Белый и чёрный деревянные короли смотрят друг другу в глаза"></div>
  <div class="sparks" aria-hidden="true"></div>
+ <a id="tidePreview" href="tide.html">Фигуры и атаки</a>
  <label id="quick"><b id="quickCode">RU</b> ▾<select id="quickLang" aria-label="Язык"><option value="auto">Авто</option><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option></select></label><button id="speaker"  aria-label="Выключить звук"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="silence" d="M17 10l5 5m0-5-5 5"/></svg></button>
  <div id="lobbyPanel">
   <div class="brand"><img src="title.svg?v=25" alt="Живые шахматы"></div>
@@ -105,6 +106,7 @@ article .close{float:right;width:38px;min-height:38px;margin:0;padding:0;border-
    <button data-world="nordic" aria-label="Север и Лес">Север и Лес</button>
    <button data-world="classic">Классика</button>
    <button data-world="orbital">Флот и Рой</button>
+   <button data-world="tide">Бездна</button>
   </div>
   <div class="choices">
    <button id="resume" class="carved" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l13 8-13 8Z"/></svg>Продолжить</button>
@@ -173,7 +175,7 @@ article .close{float:right;width:38px;min-height:38px;margin:0;padding:0;border-
 <button class="primary" id="start">Начать партию</button></section>
 <section id="history" hidden><div id="rows"></div><button id="watch2" hidden>Посмотреть партию</button><button id="copy" class="primary">Скопировать PGN</button><textarea id="notation" hidden readonly></textarea></section>
 <section id="settings" hidden>
-<label>Оформление<select id="pieceSet"><option value="nordic">Север и Лес</option><option value="classic">Классика</option><option value="orbital">Флот и Рой</option></select></label>
+<label>Оформление<select id="pieceSet"><option value="nordic">Север и Лес</option><option value="classic">Классика</option><option value="orbital">Флот и Рой</option><option value="tide">Бездна</option></select></label>
 <p id="setHint"></p><label>Язык<select id="language"><option value="auto">Авто</option><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option></select></label><p id="setStatus" role="status" aria-live="polite"></p>
 <button type="button" id="plain" role="switch" aria-checked="false">Чистый стол<span aria-hidden="true"></span></button>
 <p id="parkHint">Для каждой новой партии случайно выбирается один из трёх пейзажей.</p>
@@ -198,4 +200,4 @@ article .close{float:right;width:38px;min-height:38px;margin:0;padding:0;border-
 <section id="finish" hidden><p id="reason"></p><button id="watch" class="primary">Посмотреть партию</button><button id="again">Новая партия</button><button id="inspect">Посмотреть доску</button></section>
 <section id="surrender" hidden><p>Завершить партию и признать поражение?</p><button class="primary" id="confirm">Сдаться</button><button id="cancel">Продолжить игру</button></section>
 </article></div>
-<script src="lang.js?v=25"></script><script src="./online.js?v=25"></script><script src="./menu.js?v=25.1"></script></body></html>
+<script src="lang.js?v=25.1-64"></script><script src="./online.js?v=25"></script><script src="./menu.js?v=25.1-64"></script></body></html>
