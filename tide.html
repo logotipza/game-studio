@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Лунные медузы и Удильщики бездны · Живые шахматы</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="tide.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","loader":"./lib/loaders/GLTFLoader.js"}}</script>
+</head>
+<body>
+<header>
+ <div><small>Живые шахматы &nbsp; / &nbsp; 64</small><h1>Смотр фигур</h1></div>
+ <a href="./?world=tide">Играть <span>→</span></a>
+</header>
+<main>
+ <div id="roster">
+  <label>Лунные медузы<select id="w"></select></label>
+  <button id="switch" title="Сменить атакующую сторону" aria-label="Сменить атакующую сторону">→</button>
+  <label>Удильщики бездны<select id="b"></select></label>
+ </div>
+ <div id="stage">
+  <canvas id="scene" aria-label="3D-модели. Потяни для поворота камеры, масштаб меняется колёсиком или двумя пальцами"></canvas>
+  <canvas id="effects"></canvas>
+  <output id="loading">Загрузка фигур…</output>
+ </div>
+ <section aria-label="Демонстрация атак">
+  <div id="camera">
+   <button id="solo" aria-pressed="false">Одна фигура</button>
+   <button id="out" aria-label="Уменьшить" title="Уменьшить">−</button>
+   <button id="home" aria-label="Вернуть камеру" title="Вернуть камеру">⟲</button>
+   <button id="in" aria-label="Увеличить" title="Увеличить">+</button>
+  </div>
+  <div id="playback">
+   <button id="play" aria-label="Пауза">Ⅱ</button>
+   <div id="strike">
+    <small id="caption"></small>
+    <select id="attack" aria-label="Атака"></select>
+   </div>
+   <button id="prev" title="Предыдущая атака" aria-label="Предыдущая атака">‹</button>
+   <button id="next" title="Следующая атака" aria-label="Следующая атака">›</button>
+  </div>
+  <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Кадр атаки">
+ </section>
+</main>
+<script type="module" src="tide.js"></script>
+</body>
+</html>
